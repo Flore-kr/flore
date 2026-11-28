@@ -26,6 +26,7 @@
   --accent:#ff1a1a;
   --accent-rgb:255,26,26;
   --ink:#111111;
+  --logo:url(assets/logo.png);
   --font:"Kakao Big Sans","KakaoBigSans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --gutter:max(clamp(16px,5.6vw,80px),env(safe-area-inset-left,0px));
   --gutter-r:max(clamp(16px,5.6vw,80px),env(safe-area-inset-right,0px));
@@ -56,7 +57,7 @@ button{font-family:inherit}
 .nav{position:fixed;z-index:50;left:var(--gutter);right:var(--gutter-r);top:calc(env(safe-area-inset-top,0px) + 16px)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;border-radius:999px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
 .nav.solid .nav-in{background:rgba(255,255,255,.92);color:var(--fg);border-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.08)}
-.logo{font-size:20px;font-weight:800;font-style:italic;letter-spacing:-0.02em}
+.logo{display:block;height:26px;aspect-ratio:957/431;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;font-size:0}
 .nav-links{display:flex;gap:clamp(20px,4.6vw,64px);font-size:12px;font-weight:700;letter-spacing:.04em}
 .nav-links a{padding:6px 0;border-bottom:2px solid transparent}
 .nav-links a:hover,.nav-links a[aria-current]{border-bottom-color:currentColor}
@@ -184,7 +185,7 @@ button{font-family:inherit}
 .cta:hover{background:var(--accent);transform:translateY(-2px)}
 
 footer{background:var(--bg);color:var(--fg);border-top:1px solid var(--ink);margin:0 var(--gutter-r) 0 var(--gutter);padding:48px 0 72px}
-.fl{margin:0;font-size:clamp(44px,6vw,72px);font-weight:800;font-style:italic;letter-spacing:-0.03em;line-height:1}
+.fl{margin:0;display:block;height:clamp(52px,6vw,84px);aspect-ratio:957/431;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;font-size:0;justify-self:start}
 .fnav{display:flex;flex-direction:column;gap:10px;font-size:14px;font-weight:700;letter-spacing:.04em}
 .fnav a:hover{color:var(--accent)}
 main{display:block}
@@ -222,7 +223,7 @@ main{display:block}
 
 <header class="nav" id="nav">
   <nav class="nav-in" aria-label="주요 메뉴">
-    <a href="#top" class="logo">flore.</a>
+    <a href="#top" class="logo" aria-label="flore">flore.</a>
     <div class="nav-links">
       <a href="#top" aria-current="page">ABOUT</a>
       <a href="#impact">SERVICE</a>
@@ -404,7 +405,7 @@ main{display:block}
 
 <footer>
   <div class="g4" style="align-items:start">
-    <p class="fl" style="grid-column:1/span 2">flore.</p>
+    <p class="fl" style="grid-column:1/span 2" role="img" aria-label="flore">flore.</p>
     <div class="fnav" style="grid-column:3"><a href="#top">ABOUT</a><a href="#impact">SERVICE</a><a href="#life">FLOWER GUIDE</a><a href="#impact">MY FLORE</a></div>
     <p class="fc" style="grid-column:4">© FLORE. 데이터 출처와 산정 기준은 각 영역 하단에 표기했습니다.</p>
   </div>
