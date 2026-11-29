@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto}
 /* nav */
-.nav{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 28px;background:#fff;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.nav{position:fixed;z-index:50;top:32px;left:50%;transform:translateX(-50%);width:min(1280px,calc(100vw - 2*max(16px,min(5.6vw,80px))));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 28px;background:#fff;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .nav img{height:26px;display:block}
 .nl{display:flex;gap:clamp(18px,4vw,56px);font-size:12px;font-weight:700;letter-spacing:.04em}
 .nl a{padding:6px 0;border-bottom:2px solid transparent}.nl a:hover,.nl a[aria-current]{border-bottom-color:currentColor}
@@ -72,6 +72,22 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
 .back{display:inline-block;border-radius:999px;padding:14px 26px;font-size:14px;font-weight:700;background:var(--ink);color:#fff}
 .card.sent form{display:none}.card.sent .done{display:block}
 footer{padding:0 0 40px;font-size:12px;color:var(--gray);text-align:center}
+
+/* logo draw-in */
+@keyframes lgIn{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.nav-in>a:first-child img{-webkit-mask-image:linear-gradient(100deg,#000 38%,transparent 56%);mask-image:linear-gradient(100deg,#000 38%,transparent 56%);-webkit-mask-size:320% 100%;mask-size:320% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:lgIn 1.1s .2s cubic-bezier(.3,.7,.2,1) both}
+@keyframes lgClip{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.nav-in .logo{animation:lgClip 1.1s .2s cubic-bezier(.3,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.nav-in>a:first-child img{animation:none;-webkit-mask-image:none;mask-image:none}.nav-in .logo{animation:none}}
+
+/* glass nav */
+.nav-in{background:rgba(255,255,255,.46)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.nav-in img{filter:brightness(0)}
+.nav-in .logo{background:#151515!important}
+
+body{padding-top:92px}
+.nav{background:rgba(255,255,255,.46)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.nav img{filter:brightness(0)}
 </style>
 </head>
 <body>
