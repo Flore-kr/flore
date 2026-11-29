@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FLORE 서비스 신청</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F4F4F2;--ink:#161616;--gray:#A9A9A5;--soft:#5E6155;--lime:#D3EC3C;--limeL:#EAF4B8;--line:rgba(0,0,0,.1);
+  --f:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto}
+/* nav */
+.nav{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 28px;background:#fff;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.nav img{height:26px;display:block}
+.nl{display:flex;gap:clamp(18px,4vw,56px);font-size:12px;font-weight:700;letter-spacing:.04em}
+.nl a{padding:6px 0;border-bottom:2px solid transparent}.nl a:hover,.nl a[aria-current]{border-bottom-color:currentColor}
+.my{background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:800;letter-spacing:.04em}
+@media (max-width:720px){.nl{display:none}.nav{padding-left:20px}}
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,72px) 0 clamp(56px,8vw,96px);align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.eb{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:12px;font-weight:500;color:#555}
+.eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+h1{margin:0;font-weight:500;font-size:clamp(28px,3.4vw,46px);line-height:1.2;letter-spacing:-.04em;color:var(--gray);text-wrap:balance}
+h1 b{display:block;color:var(--ink);font-weight:700}
+.lead{margin:20px 0 0;font-size:15px;line-height:1.75;color:var(--soft);word-break:keep-all;max-width:420px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px;max-width:420px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:14px 18px;font-size:14px;font-weight:600}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:800}
+.steps small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;margin-top:2px}
+/* form */
+.card{background:#fff;border-radius:32px;padding:clamp(22px,3vw,40px)}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend,label.l{display:block;padding:0;margin:0 0 8px;font-size:13px;font-weight:700}
+legend i,label.l i{font-style:normal;color:var(--gray);font-weight:500;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:block;padding:10px 16px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.chip:hover span{transform:translateY(-1px)}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.f{min-width:0}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;outline:0;transition:border-color .2s,background .2s}
+input::placeholder,textarea::placeholder{color:#B4B4B0}
+input:focus,textarea:focus{background:#fff;border-color:var(--ink)}
+input:user-invalid{border-color:#161616;background:#fff}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--soft);margin:4px 0 24px}
+.agree input{margin:3px 0 0;width:18px;height:18px;accent-color:#161616;flex:none}
+.agree a{text-decoration:underline}
+.go{width:100%;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:18px 24px;display:flex;justify-content:center;gap:8px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.go:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+.go[disabled]{opacity:.5;pointer-events:none}
+.err{margin:12px 0 0;font-size:13px;color:var(--ink);font-weight:600;min-height:1em}
+/* done */
+.done{display:none;text-align:center;padding:clamp(24px,5vw,56px) 8px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto 22px;font-size:32px;font-weight:800}
+.done h2{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em}
+.done p{margin:12px 0 28px;color:var(--soft);line-height:1.7;font-size:15px;word-break:keep-all}
+.back{display:inline-block;border-radius:999px;padding:14px 26px;font-size:14px;font-weight:700;background:var(--ink);color:#fff}
+.card.sent form{display:none}.card.sent .done{display:block}
+footer{padding:0 0 40px;font-size:12px;color:var(--gray);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a href="home.html" aria-label="flore 홈"><img src="assets/logo.png" alt="flore."></a>
+    <nav class="nl" aria-label="주요 메뉴"><a href="index.html">ABOUT</a><a href="apply.html" aria-current="page">SERVICE</a><a href="guide.html">FLOWER GUIDE</a></nav>
+    <a class="my" href="my.html">MY FLORE</a>
+  </header>
+
+  <main class="grid">
+    <section>
+      <p class="eb">서비스 신청</p>
+      <h1>예식이 끝난 꽃,<b>FLORE가 이어드릴게요</b></h1>
+      <p class="lead">신청서를 남겨 주시면 확인 후 입력하신 연락처로 안내드려요.<br>간단히 몇 가지만 알려 주세요.</p>
+      <ol class="steps">
+        <li><div>신청서 작성<small>유형과 연락처만 있으면 돼요</small></div></li>
+        <li><div>확인 후 안내<small>예식 일정과 꽃 규모에 맞춰 연락드려요</small></div></li>
+        <li><div>꽃의 다음 이어가기<small>예식이 끝난 꽃을 다시 쓸 수 있도록 연결해요</small></div></li>
+      </ol>
+    </section>
+
+    <section class="card" id="card">
+      <form id="f" novalidate>
+        <fieldset>
+          <legend>어떤 분이신가요?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="예비 부부" required><span>예비 부부</span></label>
+            <label class="chip"><input type="radio" name="type" value="웨딩홀·예식장"><span>웨딩홀·예식장</span></label>
+            <label class="chip"><input type="radio" name="type" value="플로리스트·스튜디오"><span>플로리스트·스튜디오</span></label>
+            <label class="chip"><input type="radio" name="type" value="기타"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div class="f"><label class="l" for="name">이름 · 단체명</label><input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></div>
+          <div class="f"><label class="l" for="tel">연락처</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+        </div>
+        <div class="row">
+          <div class="f"><label class="l" for="mail">이메일</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="name@email.com" required></div>
+          <div class="f"><label class="l" for="date">예식 · 행사 예정일<i>선택</i></label><input id="date" name="date" type="date"></div>
+        </div>
+        <div class="f" style="margin-bottom:22px"><label class="l" for="place">예식 장소<i>선택</i></label><input id="place" name="place" type="text" placeholder="예: 서울 강남구 ○○웨딩홀"></div>
+
+        <fieldset>
+          <legend>꽃 규모<i>선택</i></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="size" value="부케·소품"><span>부케·소품</span></label>
+            <label class="chip"><input type="radio" name="size" value="소규모 장식"><span>소규모 장식</span></label>
+            <label class="chip"><input type="radio" name="size" value="대규모 홀 장식"><span>대규모 홀 장식</span></label>
+            <label class="chip"><input type="radio" name="size" value="아직 모르겠어요"><span>아직 모르겠어요</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f" style="margin-bottom:22px"><label class="l" for="msg">전하고 싶은 말<i>선택</i></label><textarea id="msg" name="msg" placeholder="궁금한 점이나 요청 사항을 적어 주세요."></textarea></div>
+
+        <label class="agree"><input type="checkbox" id="agree" required><span>연락을 위해 이름, 연락처, 이메일을 수집하는 데 동의해요.</span></label>
+        <button class="go" type="submit" id="go">서비스 신청하기 <span aria-hidden="true">→</span></button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="done" id="done">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h2>신청이 접수됐어요</h2>
+        <p>확인 후 입력하신 연락처로 안내드릴게요.<br>꽃의 다음을 함께 이어가 주셔서 고마워요.</p>
+        <a class="back" href="index.html">FLORE 홈으로</a>
+      </div>
+    </section>
+  </main>
+  <footer>© FLORE · 꽃의 다음을 이어가다</footer>
+</div>
+<script>
+(function(){
+  /* 신청 내용을 받을 주소(Formspree, Google Apps Script 등)를 여기에 넣으면 실제로 전송돼요. 비워 두면 화면 동작만 확인할 수 있어요. */
+  var ENDPOINT='';
+  var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),card=document.getElementById('card');
+  function done(){card.classList.add('sent');try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    if(!f.querySelector('input[name=type]:checked')){err.textContent='어떤 분이신지 선택해 주세요.';return}
+    if(!f.checkValidity()){
+      var bad=f.querySelector(':invalid'); err.textContent=bad&&bad.id==='agree'?'개인정보 수집에 동의해 주세요.':'빠진 항목이 있어요. 이름, 연락처, 이메일을 확인해 주세요.';
+      if(bad&&bad.focus)bad.focus(); return;
+    }
+    if(!ENDPOINT){done();return}
+    go.disabled=true;
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=v});
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw 0;done()})
+      .catch(function(){go.disabled=false;err.textContent='전송하지 못했어요. 잠시 후 다시 시도해 주세요.'});
+  });
+})();
+</script>
+</body>
+</html>
