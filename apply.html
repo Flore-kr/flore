@@ -88,6 +88,26 @@ footer{padding:0 0 40px;font-size:12px;color:var(--gray);text-align:center}
 body{padding-top:92px}
 .nav{background:rgba(255,255,255,.46)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)!important}
 .nav img{filter:brightness(0)}
+
+/* mobile hamburger */
+.burger{display:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#151515;color:#fff;cursor:pointer;align-items:center;justify-content:center;padding:0}
+.burger span{display:block;width:16px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-5px) rotate(-45deg)}
+.mpanel{position:fixed;z-index:49;left:16px;right:16px;top:0;display:none;flex-direction:column;padding:10px;border-radius:28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 48px rgba(0,0,0,.14);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .3s cubic-bezier(.3,.9,.3,1);color:#151515}
+.mpanel.on{display:flex}.mpanel.show{opacity:1;transform:none}
+.mpanel a{display:block;padding:16px 18px;border-radius:18px;font-size:16px;font-weight:700;letter-spacing:.02em;color:#151515}
+.mpanel a[aria-current]{background:rgba(0,0,0,.06)}
+.mpanel a.mm{margin-top:6px;background:#151515;color:#fff;text-align:center}
+@media (max-width:720px){
+.nav .my,.nav-in .my{display:none!important}
+.nav .nl,.nav .nav-links,.nav-in .nl,.nav-in .nav-links{display:none!important}
+.burger{display:flex}
+}
+@media (min-width:721px){.mpanel{display:none!important}}
 </style>
 </head>
 <body>
@@ -179,6 +199,23 @@ body{padding-top:92px}
       .then(function(r){if(!r.ok)throw 0;done()})
       .catch(function(){go.disabled=false;err.textContent='전송하지 못했어요. 잠시 후 다시 시도해 주세요.'});
   });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.nav-in')||document.querySelector('header.nav'); if(!nav)return;
+  var my=nav.querySelector('.my'), links=[].slice.call(nav.querySelectorAll('.nl a,.nav-links a')); if(!my||!links.length)return;
+  var b=document.createElement('button'); b.type='button'; b.className='burger'; b.setAttribute('aria-label','메뉴 열기'); b.setAttribute('aria-expanded','false'); b.innerHTML='<span></span>'; nav.appendChild(b);
+  var p=document.createElement('div'); p.className='mpanel'; p.setAttribute('role','menu');
+  links.concat([my]).forEach(function(a){var c=document.createElement('a'); c.href=a.getAttribute('href'); c.textContent=a.textContent.trim(); if(a===my)c.className='mm'; else if(a.hasAttribute('aria-current'))c.setAttribute('aria-current','page'); p.appendChild(c)});
+  document.body.appendChild(p);
+  function open(){var r=nav.getBoundingClientRect(); p.style.top=(r.bottom+8)+'px'; p.classList.add('on'); requestAnimationFrame(function(){p.classList.add('show')}); b.setAttribute('aria-expanded','true'); b.setAttribute('aria-label','메뉴 닫기')}
+  function close(){p.classList.remove('show'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label','메뉴 열기'); setTimeout(function(){if(!p.classList.contains('show'))p.classList.remove('on')},260)}
+  b.addEventListener('click',function(e){e.stopPropagation(); p.classList.contains('show')?close():open()});
+  document.addEventListener('click',function(e){if(p.classList.contains('show')&&!p.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',function(){if(window.innerWidth>720)close()});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))close()});
 })();
 </script>
 </body>
