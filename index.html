@@ -710,6 +710,18 @@ body{background:var(--bg);color:#161616}
 .hero h1{margin:0;font-size:clamp(34px,4.6vw,66px);font-weight:500;line-height:1.1;letter-spacing:-.045em;color:#161616;max-width:9em}
 .hero p.sub{word-break:keep-all;margin-top:16px;max-width:640px;color:#3C3C39;font-size:16px}
 .hero p.sub{word-break:keep-all!important;overflow-wrap:normal!important}
+/* video background: plays once and rests on the last frame */
+.hero{height:clamp(520px,72vh,700px)}
+.hero .hero-bg{overflow:hidden;background:#E9E4DA}
+.hero .hero-bg .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 42%;display:block}
+.hero .hero-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,20,16,.52) 0%,rgba(22,20,16,.3) 38%,rgba(22,20,16,.05) 72%,rgba(22,20,16,0) 100%),linear-gradient(0deg,rgba(22,20,16,.18),rgba(22,20,16,0) 40%)}
+.hero .hero-c h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.hero .hero-c p.sub{color:rgba(255,255,255,.92);text-shadow:0 1px 14px rgba(0,0,0,.2)}
+@media (max-width:900px){.hero .hero-bg .hv{object-position:64% 42%}.hero .hero-bg::after{background:linear-gradient(180deg,rgba(22,20,16,.5) 0%,rgba(22,20,16,.28) 55%,rgba(22,20,16,.1) 100%)}}
+.hero{height:100vh;height:100svh;min-height:560px;padding:0 0 clamp(56px,9vh,96px);justify-content:flex-end}
+.hero .hero-bg{inset:0;border-radius:0}
+.hero .hero-bg::after{background:linear-gradient(0deg,rgba(22,20,16,.62) 0%,rgba(22,20,16,.3) 38%,rgba(22,20,16,0) 65%),linear-gradient(90deg,rgba(22,20,16,.3) 0%,rgba(22,20,16,0) 60%)}
+@media (max-width:900px){.hero{padding-bottom:clamp(48px,8vh,80px)}.hero .hero-bg::after{background:linear-gradient(0deg,rgba(22,20,16,.66) 0%,rgba(22,20,16,.3) 45%,rgba(22,20,16,.05) 100%)}}
 .hero-btns{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 .hero .cta-s{margin:0;background:#161616;color:#fff;border:0}
 .hero .cta-s:hover{background:var(--lime);color:#161616}
@@ -864,6 +876,10 @@ footer{background:var(--bg);border-top:0;color:#161616}
 .hero .cta-s{background:rgba(189,174,251,.34)!important;color:#151515!important;border:1px solid rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 8px 28px rgba(108,77,246,.14),inset 0 1px 0 rgba(255,255,255,.9)}
 .hero .cta-s:hover{background:rgba(189,174,251,.55)!important;color:#151515!important}
 .hero .cta-s i{color:#151515!important}
+.hero .hero-btns{margin-top:22px}
+.hero .cta-s,.hero .cta-s:hover{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff!important;padding:0;font-size:15px;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.hero .cta-s i{color:#fff!important}
+.hero .cta-s:hover{opacity:.8}
 /* lifespan scene: purple flower photo with floating labels */
 .lifegrid{margin-top:40px}
 .lscene{position:relative;width:100%;aspect-ratio:2048/1230;border-radius:28px;overflow:hidden;background:#A58CF0;container-type:inline-size;margin-inline:auto}
@@ -921,7 +937,7 @@ footer{background:var(--bg);border-top:0;color:#161616}
 <!-- HERO -->
 <section class="hero" id="hero">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wmo" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#151515"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
-  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg" id="heroBg"><video id="heroVid" class="hv" muted loop playsinline preload="auto" poster="assets/hero-bg-poster.jpg?v=2cbf7dc4" aria-hidden="true" tabindex="-1"><source src="assets/hero-bg.mp4?v=10a1f47c" type="video/mp4"></video></div>
   <div class="hero-c">
     <h1>꽃의 다음을 이어가요</h1>
     <p class="sub">예식이 끝난 뒤 버려지는 꽃을 다시 쓸 수 있도록, FLORE는 꽃의 다음을 이어요.</p>
@@ -1121,6 +1137,12 @@ footer{background:var(--bg);border-top:0;color:#161616}
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   /* nav + progress + hero parallax */
+  (function(){ var hv=$('#heroVid'); if(!hv) return;
+    var still=(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
+    if(still){ hv.addEventListener('loadedmetadata',function(){ try{hv.currentTime=Math.max(0,hv.duration-.05)}catch(e){} }); hv.load(); return }
+    var go=function(){ var p=hv.play(); if(p&&p.catch) p.catch(function(){}) };
+    if(hv.readyState>=3) go(); else hv.addEventListener('canplay',go,{once:true});
+  })();
   var nav=$('#nav'), prog=$('#progress'), heroBg=$('#heroBg'), hero=$('#hero');
   function onScroll(){
     var y=window.scrollY||0, h=document.documentElement.scrollHeight-innerHeight;
