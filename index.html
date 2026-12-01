@@ -892,13 +892,39 @@ footer{background:var(--bg);border-top:0;color:#161616}
   <div class="hero-c">
     <h1>꽃의 다음을 이어가요</h1>
     <p class="sub">예식이 끝난 뒤 버려지는 꽃을 다시 쓸 수 있도록, FLORE는 꽃의 다음을 이어요.</p>
-    <div class="hero-btns"><a href="#total" class="cta-s">데이터로 확인하기 <i>↓</i></a></div>
+    <div class="hero-btns"><a href="#route" class="cta-s">데이터로 확인하기 <i>↓</i></a></div>
   </div>
 </section>
 <div class="over">
 
+<!-- ROUTE -->
+<section class="sec route first" id="route">
+ <div class="rbox">
+  <div class="deco d-r" aria-hidden="true"></div>
+  <header class="rhead">
+    <p class="eb">꽃의 경로</p><h2 class="h2">예식이 끝난 꽃,<br><span class="g">어디로 갈까요?</span></h2>
+    <p class="lead">꽃 100송이가 예식 뒤에 어떻게 되는지, 스크롤하며 따라가 보세요.</p>
+  </header>
+  <div class="rscene" id="rscene">
+    <div class="rpin" id="rpin">
+      <div class="rcap" id="rcap">
+        <div class="rdots" id="rdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3 class="rct" id="rct"></h3>
+        <p class="rcd" id="rcd"></p>
+      </div>
+      <div class="rstage bud" id="rstage" role="group" aria-label="꽃 100송이가 예식 뒤에 가는 길">
+        <div class="rzone" id="zA"><b>하객·가족</b><span><em id="nA">0</em><u>송이</u></span></div>
+        <div class="rzone" id="zB"><b>재사용·기부</b><span><em id="nB">0</em><u>송이</u></span></div>
+        <div class="rzone" id="zC"><b>폐기물</b><span><em id="nC">0</em><u>송이</u></span></div>
+        <div id="rfl"></div>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
 <!-- TOTAL -->
-<section class="sec first io" id="total">
+<section class="sec io" id="total">
   <div class="split">
     <div>
       <p class="eb">한 해 폐기량</p><h2 class="h2 total-head">한 해 결혼식에서<br><span class="g">약 3,900톤의 꽃이 버려져요</span></h2>
@@ -962,32 +988,6 @@ footer{background:var(--bg);border-top:0;color:#161616}
       </div>
     </div>
   </div>
-</section>
-
-<!-- ROUTE -->
-<section class="sec route" id="route">
- <div class="rbox">
-  <div class="deco d-r" aria-hidden="true"></div>
-  <header class="rhead">
-    <p class="eb">꽃의 경로</p><h2 class="h2">예식이 끝난 꽃,<br><span class="g">어디로 갈까요?</span></h2>
-    <p class="lead">꽃 100송이가 예식 뒤에 어떻게 되는지, 스크롤하며 따라가 보세요.</p>
-  </header>
-  <div class="rscene" id="rscene">
-    <div class="rpin" id="rpin">
-      <div class="rcap" id="rcap">
-        <div class="rdots" id="rdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h3 class="rct" id="rct"></h3>
-        <p class="rcd" id="rcd"></p>
-      </div>
-      <div class="rstage bud" id="rstage" role="group" aria-label="꽃 100송이가 예식 뒤에 가는 길">
-        <div class="rzone" id="zA"><b>하객·가족</b><span><em id="nA">0</em><u>송이</u></span></div>
-        <div class="rzone" id="zB"><b>재사용·기부</b><span><em id="nB">0</em><u>송이</u></span></div>
-        <div class="rzone" id="zC"><b>폐기물</b><span><em id="nC">0</em><u>송이</u></span></div>
-        <div id="rfl"></div>
-      </div>
-    </div>
-  </div>
- </div>
 </section>
 
 <!-- LIFESPAN -->
