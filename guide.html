@@ -40,6 +40,7 @@ button{font:inherit;color:inherit}
 .head{padding:clamp(120px,14vw,170px) 0 clamp(28px,4vw,48px);text-align:center}
 .head .eb{justify-content:center}
 .head .p{margin-left:auto;margin-right:auto;max-width:520px}
+@media (max-width:760px){.head .p{white-space:normal}}
 
 /* studio */
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:14px;align-items:stretch}
@@ -132,7 +133,8 @@ input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;
 .sel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .sel span{background:var(--bg);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .ucards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px);text-align:left}
-@media (max-width:900px){.ucards{grid-template-columns:1fr}}
+@media (max-width:1024px){.ucards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ucards{grid-template-columns:1fr}}
 .uc{background:var(--bg);border-radius:28px;padding:14px 14px 24px;position:relative;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .5s}
 .uc:hover{transform:translateY(-6px)}
 .uc .im{border-radius:20px;overflow:hidden;aspect-ratio:5/4}
@@ -202,6 +204,15 @@ html.hc,html.hc *{cursor:none!important}
 .uc p{margin:10px 10px 0}
 .uc .why{margin:18px 10px 0;border-radius:24px;padding:14px 20px;align-items:center;min-height:52px}
 .uc .why span{word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
+.ucards{grid-auto-rows:1fr}
+.uc{display:flex;flex-direction:column}
+.uc .im{flex:none}
+.uc h3{flex:none}
+.uc p{flex:1 1 auto}
+.uc .why{flex:none;min-height:72px}
+.ucards.swap .uc{animation:ucin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ucin{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.ucards.swap .uc{animation:none}}
 .fl .c{overflow:visible}
 .fl .c img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78%;height:86%;object-fit:contain}
 #flist{max-height:none;overflow:visible;padding:0;margin:0}
@@ -222,7 +233,8 @@ html.hc,html.hc *{cursor:none!important}
 
 /* compact one-screen layout */
 @media (min-width:761px){
-.head{padding:clamp(100px,7.4vw,112px) 0 14px}
+.head{padding:clamp(124px,9.4vw,140px) 0 36px}
+.head .p{max-width:none;white-space:nowrap}
 .eb{margin-bottom:10px}
 .head .p{margin-top:8px;font-size:14px;line-height:1.55}
 .pk{padding:clamp(18px,1.8vw,26px)}
@@ -284,7 +296,7 @@ input[type=range]{margin-top:2px}
 <div class="in head">
   <p class="eb">FLOWER GUIDE</p>
   <h2 class="h2">오늘을 장식한 <span class="g">꽃</span></h2>
-  <p class="p">선물 받은 꽃을 선택해 보세요.<br>꽃에 담긴 의미부터 관리법, 활용법까지 알려드려요.</p>
+  <p class="p">선물 받은 꽃을 선택해 보세요. 꽃에 담긴 의미부터 관리법, 활용법까지 알려드려요.</p>
 </div>
 
 <div class="in">
@@ -416,9 +428,14 @@ input[type=range]{margin-top:2px}
   ];
   var VASES=[{id:'v1',n:'그린 유리 화병',img:'assets/guide/v1.webp',h:.42,m:.05,b:.72},{id:'v2',n:'샌드 도기 화병',img:'assets/guide/v2.webp',h:.37,m:.07,b:.5},{id:'v3',n:'화이트 플루트 화병',img:'assets/guide/v3.webp',h:.45,m:.05,b:.5},{id:'v4',n:'핑크 플루트 화병',img:'assets/guide/v4.webp',h:.37,m:.05,b:.5}];
   var USES=[
-   {k:'ed',t:'EDITORIAL',d:'책과 꽃을 함께 배치해 감각적인 에디토리얼 분위기를 연출해보세요.',img:'assets/guide/editorial.jpg'},
-   {k:'dry',t:'DRIED MOOD',d:'꽃을 자연 건조한 뒤 빈티지 화병을 꽂아 차분한 공간을 만들어보세요.',img:'assets/guide/dried.jpg'},
-   {k:'tb',t:'TABLE MOOD',d:'식탁 위에 린넨, 촛대를 조합해 특별한 다이닝 분위기를 연출해보세요.',img:'assets/guide/table.jpg'}
+   {k:'ed',t:'EDITORIAL',d:'책과 꽃을 함께 배치해 감각적인 에디토리얼 분위기를 연출해보세요.',img:'assets/guide/editorial.jpg',rec:['lily','delphinium','stock']},
+   {k:'dry',t:'DRIED MOOD',d:'꽃을 자연 건조한 뒤 빈티지 화병을 꽂아 차분한 공간을 만들어보세요.',img:'assets/guide/dried.jpg',rec:['rose','delphinium','stock','lisianthus','cosmos']},
+   {k:'tb',t:'TABLE MOOD',d:'식탁 위에 린넨, 촛대를 조합해 특별한 다이닝 분위기를 연출해보세요.',img:'assets/guide/table.jpg',rec:['rose','lisianthus','gerbera','lily']},
+   {k:'pr',t:'PRESSED FLOWER',d:'꽃잎을 압화로 만들어 액자에 담아보세요. 특별한 날의 기억을 오래 간직할 수 있어요.',img:'assets/guide/use_pressed.jpg',rec:['rose','cosmos','delphinium'],tip:'두꺼운 꽃은 꽃잎을 분리해 압화로 만들어 보세요.'},
+   {k:'bm',t:'FLORAL BOOKMARK',d:'작은 꽃잎과 잎사귀를 활용해 나만의 꽃 책갈피를 만들어보세요.',img:'assets/guide/use_bookmark.jpg',rec:['cosmos','rose','bupleurum'],tip:'완전히 건조된 꽃잎을 사용하면 오래 간직할 수 있어요.'},
+   {k:'hg',t:'HANGING BLOOM',d:'꽃을 거꾸로 매달아 건조하며 자연스러운 벽면 오브제로 활용해 보세요.',img:'assets/guide/use_hanging.jpg',rec:['rose','delphinium','stock','eucalyptus'],tip:'직사광선을 피해 통풍이 잘되는 공간에서 말려주세요.'},
+   {k:'sg',t:'SINGLE BLOOM',d:'꽃 한 송이만으로도 일상 속 공간에 감각적인 포인트를 더해보세요.',img:'assets/guide/use_single.jpg',rec:['calla','gerbera','anthurium'],tip:'형태가 뚜렷한 꽃과 입구가 좁은 화병을 조합해 보세요.'},
+   {k:'fl',t:'FLOATING FLOWER',d:'줄기가 짧아진 꽃을 물 위에 띄워 새로운 장식으로 활용해 보세요.',img:'assets/guide/use_floating.jpg',rec:['rose','gerbera','cosmos'],tip:'얕고 넓은 그릇에 꽃의 얼굴이 드러나도록 배치해 보세요.'}
   ];
 
   var $=function(s){return document.querySelector(s)};
@@ -597,6 +614,7 @@ input[type=range]{margin-top:2px}
 
   /* AI uses (rule based demo) */
   function score(u){var s=0; sel.forEach(function(id){s+=by[id][u.k]}); return s}
+  var usesShown=false, initPick=sel.concat(gsel).join();
   function renderUses(){
     $('#sel').innerHTML=sel.map(function(id){return '<span>'+by[id].n+'</span>'}).join('');
     var names=function(a){return a.length>1?a.slice(0,2).map(function(f){return f.n}).join('와 ').replace(/(.)와 (.+)$/,function(m,x,y){return m}):a[0].n};
@@ -607,11 +625,18 @@ input[type=range]{margin-top:2px}
       dry:dryOk.length?(dryOk.map(function(f){return f.n}).join('와 ')+jong(dryOk[dryOk.length-1].n,'은','는')+' 건조 후에도 형태가 비교적 잘 유지돼요.'):'건조하면 모양이 많이 변하는 꽃이라, 신선할 때 충분히 즐겨보세요.',
       tb:'식기와 꽃의 색감을 맞춰 통일감을 더해보세요.'
     };
-    $('#ucards').innerHTML=USES.map(function(u,i){
-      return '<article class="uc"><div class="im"><img src="'+u.img+'" alt="'+u.t+'" loading="lazy"></div><h3>'+u.t+'</h3><p>'+u.d+'</p><div class="why"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z"/></svg><span>'+tips[u.k]+'</span></div></article>';
+    var picked=sel.concat(gsel);
+    function match(u){var m=0;u.rec.forEach(function(id){if(picked.indexOf(id)>=0)m++});return m*10+(m/u.rec.length)*5}
+    var ord=USES.map(function(u,i){return {u:u,i:i,s:(picked.length&&picked.join()!==initPick)?match(u):0}});
+    ord.sort(function(a,b){return b.s-a.s||a.i-b.i});
+    var html=ord.slice(0,3).map(function(o){var u=o.u;
+      return '<article class="uc"><div class="im"><img src="'+u.img+'" alt="'+u.t+'" loading="lazy"></div><h3>'+u.t+'</h3><p>'+u.d+'</p><div class="why"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z"/></svg><span>'+(u.tip||tips[u.k])+'</span></div></article>';
     }).join('');
+    var box=$('#ucards'); if(box.dataset.sig!==html){box.dataset.sig=html;box.innerHTML=html;if(usesShown){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}}
+    usesShown=true;
   }
   function jong(w,a,b){var c=w.charCodeAt(w.length-1)-0xAC00; return (c>=0&&c<11172&&c%28!==0)?a:b}
+  var _render=render; render=function(){_render.apply(this,arguments); if(usesShown)renderUses()};
   /* the "…을(를)" patterns above are written so the sentence reads naturally */
   $('#aiGo').addEventListener('click',function(){
     var u=$('#uses'); u.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
