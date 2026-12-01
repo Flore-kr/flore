@@ -864,6 +864,39 @@ footer{background:var(--bg);border-top:0;color:#161616}
 .hero .cta-s{background:rgba(189,174,251,.34)!important;color:#151515!important;border:1px solid rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 8px 28px rgba(108,77,246,.14),inset 0 1px 0 rgba(255,255,255,.9)}
 .hero .cta-s:hover{background:rgba(189,174,251,.55)!important;color:#151515!important}
 .hero .cta-s i{color:#151515!important}
+/* lifespan scene: purple flower photo with floating labels */
+.lifegrid{margin-top:40px}
+.lscene{position:relative;width:100%;aspect-ratio:2048/1230;border-radius:28px;overflow:hidden;background:#A58CF0;container-type:inline-size;margin-inline:auto}
+.lscene>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.lsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lsvg .ln{stroke:#fff;stroke-width:2.6;fill:none;stroke-dasharray:1 1;stroke-dashoffset:0;stroke-linecap:round}
+.lsvg .dt{fill:#fff;transform-box:fill-box;transform-origin:center}
+.lab{position:absolute;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.92);padding-bottom:.9cqw;text-shadow:0 1px 14px rgba(70,40,170,.22);white-space:nowrap}
+.lab p{margin:0}
+.lab .lv{display:flex;align-items:baseline;gap:.3cqw;font-size:5cqw;line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lab .lv .pl{font-weight:500;margin-right:.1cqw}
+.lab .lv small{font-size:2cqw;font-weight:600;letter-spacing:-.02em}
+.lab .lt{margin-top:.9cqw;font-size:1.5cqw;font-weight:600;letter-spacing:-.01em;opacity:.95}
+.lab .ch{will-change:opacity,transform}
+@media (min-width:901px) and (min-height:540px){
+  #life.sec{padding-top:92px;padding-bottom:36px}
+  #life .eb{margin-bottom:8px}
+  #life .h2{font-size:clamp(24px,2.4vw,34px)}
+  #life .h2 br{display:none}#life .h2 .g{display:inline;margin-left:.3em}
+  #life .lead{margin-top:6px}
+  #life .lifegrid{margin-top:18px}
+  .lscene{width:min(100%,max(600px,calc((100vh - 262px)*1.665)))}
+}
+@media (max-width:720px){
+  .lscene{border-radius:20px}
+  .lab .lv{font-size:8.4cqw}.lab .lv small{font-size:3.4cqw}
+  .lab .lt{font-size:3.4cqw;margin-top:1.6cqw}
+  .lab{padding-bottom:1.6cqw;border-bottom-width:1.5px}
+  .lsvg .ln{stroke-width:5}.lsvg .dt{r:12px}
+}
+@media (min-width:721px) and (max-width:900px){
+  .lab .lv{font-size:6.2cqw}.lab .lv small{font-size:2.5cqw}.lab .lt{font-size:2cqw}
+}
 </style>
 </head>
 <body>
@@ -996,8 +1029,11 @@ footer{background:var(--bg);border-top:0;color:#161616}
     <div style="grid-column:1/span 3"><p class="eb">꽃의 수명</p><h2 class="h2">예식은 하루,<br><span class="g">꽃은 11일 이상 더 살 수 있어요</span></h2></div>
     <p class="lead" style="grid-column:1/span 2">예식장에서는 하루만 쓰이지만, 꽃은 종류에 따라 12~24일까지 살아요.</p>
   </div>
-  <div class="lifegrid"><div class="bars" id="bars"></div></div>
-  <div class="keys"><span><i style="background:var(--olive)"></i>예식 사용 1일</span><span><i style="background:var(--purple)"></i>예식 후 남은 수명</span></div>
+  <div class="lifegrid"><div class="lscene" id="lscene" role="img" aria-label="예식 후 꽃이 더 살 수 있는 기간: 국화 +23일, 장미 +12일, 카네이션 +11일, 금어초 +11일">
+    <img src="assets/life.jpg" alt="" width="2048" height="1230">
+    <svg class="lsvg" viewBox="0 0 2048 1230" preserveAspectRatio="none" aria-hidden="true" id="lsvg"></svg>
+    <div id="llabs"></div>
+  </div></div>
   <p class="note" style="margin-top:20px">품목별 최대 수명(실험 조건) 기준이며 예식장 환경에서는 짧아질 수 있어요.<br>출처: 한국자원식물학회지 국화 수확 후 관리기술 리뷰(2012)가 인용한 Gomes 외(2010).</p>
   <a class="tlink" href="guide.html">FLOWER GUIDE에서 꽃별 수명 보기 →</a>
 </section>
@@ -1122,11 +1158,33 @@ footer{background:var(--bg);border-top:0;color:#161616}
     })(el);
   }
   /* lifespan bars: built first so the scroll triggers can find them */
-  var MAX=30;
-  var flowers=[['국화',24],['장미',13],['카네이션',12],['금어초',12]];
-  $('#bars').innerHTML=flowers.map(function(f){
-    return '<div class="brow" data-days="'+f[1]+'"><span class="f">'+f[0]+'</span><div class="bar"><div class="fill" style="width:'+(f[1]/MAX*100)+'%"><div class="u" style="width:'+(100/f[1])+'%"></div><div class="l"></div></div><b><span class="dn">'+f[1]+'</span>일</b></div></div>';
+  var flowers=[
+    {n:'국화',d:23,x:120,y:200,ax:268,ay:732,fx:1},
+    {n:'장미',d:12,x:520,y:80,ax:612,ay:685,fx:0},
+    {n:'카네이션',d:11,x:1120,y:110,ax:1192,ay:662,fx:0},
+    {n:'금어초',d:11,x:1640,y:60,ax:1836,ay:620,fx:1}
+  ];
+  var lsvg=$('#lsvg'), svgH='';
+  $('#llabs').innerHTML=flowers.map(function(f,i){
+    svgH+='<g class="ll" data-i="'+i+'"><line class="ln" pathLength="1" x1="'+f.ax+'" y1="'+(f.ay-60)+'" x2="'+f.ax+'" y2="'+f.ay+'"/><circle class="dt" cx="'+f.ax+'" cy="'+f.ay+'" r="8"/></g>';
+    return '<div class="lab" data-days="'+f.d+'" style="left:'+(f.x/20.48).toFixed(3)+'%;top:'+(f.y/12.3).toFixed(3)+'%">'
+      +'<p class="lv"><span class="pl">+</span><span class="dn">'+f.d+'</span><small>일</small></p>'
+      +'<p class="lt"><span class="lnm">'+f.n+'</span></p></div>';
   }).join('');
+  lsvg.innerHTML=svgH;
+  /* leader lines start on each label's underline, whatever size the text ends up at */
+  function placeLines(){
+    var sc=$('#lscene'), k=2048/sc.clientWidth;
+    $$('#llabs .lab').forEach(function(l,i){
+      var f=flowers[i], fx=f.fx;
+      var ln=lsvg.querySelectorAll('.ln')[i];
+      ln.setAttribute('x1',((l.offsetLeft+l.offsetWidth*fx)*k).toFixed(1));
+      ln.setAttribute('y1',((l.offsetTop+l.offsetHeight)*k).toFixed(1));
+    });
+  }
+  placeLines(); addEventListener('resize',placeLines);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeLines);
+  addEventListener('load',placeLines);
 
   var rvEls=$$('.total-head,.h2,.lead').map(function(el){
     var chars=[]; splitChars(el,'ch',chars);
@@ -1177,25 +1235,38 @@ footer{background:var(--bg);border-top:0;color:#161616}
     arcK.setAttribute('transform','rotate('+(-34*(1-a)).toFixed(2)+' 300 300)');
     arcR.setAttribute('transform','rotate('+(b>0?(46*(1-bb)).toFixed(2):46)+' 300 300)');
   }
-  function drawRow(row,q){
-    var days=+row.dataset.days, e=ease(clamp(q));
-    row.querySelector('.fill').style.width=(days/MAX*100*e).toFixed(3)+'%';
-    row.querySelector('.dn').textContent=Math.round(days*e);
+  /* flower lifespan labels: leader line draws, characters appear one by one, number counts up */
+  var labs=$$('#llabs .lab'), lgs=$$('#lsvg .ll');
+  labs.forEach(function(l,i){
+    l._chars=[]; splitChars(l.querySelector('.lnm'),'ch',l._chars);
+    l._ln=lgs[i].querySelector('.ln'); l._dt=lgs[i].querySelector('.dt'); l._dn=l.querySelector('.dn'); l._lv=l.querySelector('.lv');
+  });
+  function drawLab(l,q){
+    var days=+l.dataset.days, n=l._chars.length;
+    var num=clamp((q-0.04)/0.5), line=clamp((q-0.1)/0.35), dot=clamp((q-0.4)/0.2);
+    l._dn.textContent=Math.round(days*ease(num));
+    l._lv.style.opacity=clamp(q/0.08);
+    l._ln.style.strokeDashoffset=(1-ease(line)).toFixed(4);
+    l._dt.style.opacity=dot; l._dt.style.transform='scale('+(0.3+0.7*ease(dot)).toFixed(3)+')';
+    l._chars.forEach(function(s,k){
+      var c=clamp((q-0.22-k*(0.5/Math.max(n,1)))/0.12);
+      s.style.opacity=c.toFixed(3); s.style.transform='translateY('+((1-ease(c))*0.5).toFixed(3)+'em)';
+    });
   }
-  var rows=$$('.brow');
+  var rows=labs;
   function resetEl(el){
     if(el._text) hideText(el._text);
     if(el.hasAttribute('data-count')){el._run=(el._run||0)+1;fmt(el,0)}
     if(el===costBar){el._run=(el._run||0)+1;drawCost(0)}
     if(el===dw0){el._run=(el._run||0)+1;drawDonut(0)}
-    if(el._row!=null){el._run=(el._run||0)+1;drawRow(el,0)}
+    if(el._row!=null){el._run=(el._run||0)+1;drawLab(el,0)}
   }
   function playEl(el){
     if(el._text) playText(el._text);
     if(el.hasAttribute('data-count')) playCount(el);
     if(el===costBar) run(el,1900,0,drawCost);
     if(el===dw0) run(el,2000,0,drawDonut);
-    if(el._row!=null) run(el,1800,el._row*160,function(p){drawRow(el,p)});
+    if(el._row!=null) run(el,2600,el._row*420,function(p){drawLab(el,p)});
   }
   var targets=[];
   rvEls.forEach(function(o){o.el._text=o;targets.push(o.el)});
