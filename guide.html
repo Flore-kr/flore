@@ -89,6 +89,8 @@ button{font:inherit;color:inherit}
 .fx img{position:absolute;left:0;top:0;max-width:none;display:block;user-select:none;-webkit-user-drag:none;transition:transform .4s cubic-bezier(.3,.8,.3,1);backface-visibility:hidden}
 .fx .fi{pointer-events:auto;cursor:pointer}
 .fx .hit{opacity:0}
+.fx canvas.wl{opacity:0;transition:opacity .25s linear}
+.scene.dg .fx,.scene.dg .fx *{transition:none!important}
 .fx canvas{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}
 .fx .hg{position:absolute;left:0;top:0;pointer-events:none;transition:transform .4s cubic-bezier(.3,.8,.3,1)}
 .fx .sw{position:absolute;left:0;top:0}
@@ -502,8 +504,8 @@ input[type=range]{margin-top:2px}
   }
   function wilt(f,i){
     var r=day/f.life, w=Math.max(0,Math.min(1,(r-.55)/.9));
-    var t0=tint(f), fil=(w===0&&!t0)?'none':[t0,'saturate('+(1-.65*w).toFixed(2)+')','sepia('+(.75*w).toFixed(2)+')','brightness('+(1-.2*w).toFixed(2)+')'].filter(Boolean).join(' ');
-    return {w:w,fil:fil};
+    var fil=tint(f);   /* the wilt colour is a pre-baked overlay faded by opacity (see bake/place): a CSS filter re-rasterised every flower layer on each slider step */
+    return {w:w,ov:w,fil:fil};
   }
 
   /* ---- composition presets (head positions are fractions of the free height A above the mouth) ---- */
@@ -598,7 +600,7 @@ input[type=range]{margin-top:2px}
     if(!keep&&Math.abs(thM)>38*Math.PI/180){ var alt=mir?th0:th1; if(Math.abs(alt)<Math.abs(thM)){mir=!mir;thM=alt} }
     thM=clampN(thM,-40*Math.PI/180,40*Math.PI/180);
     var theta=thM*180/Math.PI;
-    var wl; if(o.g){ var wg=Math.max(0,Math.min(1,(day-8)/10)); wl={w:0,fil:'saturate('+(1-.55*wg).toFixed(2)+') sepia('+(.5*wg).toFixed(2)+')'} } else wl=wilt(f,i);
+    var wl; if(o.g){ var wg=Math.max(0,Math.min(1,(day-8)/10)); wl={w:0,ov:wg,fil:''} } else wl=wilt(f,i);
     var dir=phi>0.07?1:phi<-.07?-1:((hash(o.key)>>3)&1?1:-1);
     var dW=wl.w*dir*(m.neck?9:20);                         /* whole stem bends a little at the rim */
     var dH=0; if(m.neck){ dH=wl.w*dir*50; var lim=78-Math.abs(phi*180/Math.PI+dW); dH=Math.sign(dH)*Math.max(0,Math.min(Math.abs(dH),lim)); }
@@ -654,15 +656,30 @@ input[type=range]{margin-top:2px}
   function hidePop(){pop.classList.remove('show')}
   document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.fx'))hidePop()});
 
-  function drawPart(cv,img,pts){
+  var WILT_F={f:'saturate(.35) sepia(.75) brightness(.8)',s:.35,k:.75,b:.8}, GREEN_F={f:'saturate(.45) sepia(.5)',s:.45,k:.5,b:1};   /* fully wilted look (same values the old filter reached at w=1) */
+  function wiltPix(cv,P){ /* fallback for browsers without canvas filters: same three operations on the pixels */
+    var c=cv.getContext('2d'), d=c.getImageData(0,0,cv.width,cv.height), a=d.data, s=P.s, k=P.k, b=P.b, i, r, g, bl, r2, g2, b2;
+    var m=[.213+.787*s,.715-.715*s,.072-.072*s,.213-.213*s,.715+.285*s,.072-.072*s,.213-.213*s,.715-.715*s,.072+.928*s];
+    for(i=0;i<a.length;i+=4){ if(!a[i+3]) continue;
+      r=a[i]*m[0]+a[i+1]*m[1]+a[i+2]*m[2]; g=a[i]*m[3]+a[i+1]*m[4]+a[i+2]*m[5]; bl=a[i]*m[6]+a[i+1]*m[7]+a[i+2]*m[8];
+      r2=(1-.607*k)*r+.769*k*g+.189*k*bl; g2=.349*k*r+(1-.314*k)*g+.168*k*bl; b2=.272*k*r+.534*k*g+(1-.869*k)*bl;
+      a[i]=Math.min(255,r2*b); a[i+1]=Math.min(255,g2*b); a[i+2]=Math.min(255,b2*b) }
+    c.putImageData(d,0,0);
+  }
+  function drawPart(cv,img,pts,wilted){   /* wilted = WILT_F / GREEN_F preset or undefined */
     var c=cv.getContext('2d'); c.clearRect(0,0,cv.width,cv.height); if(!img||!img.complete||!img.naturalWidth) return false;
-    c.save(); c.beginPath(); pts.forEach(function(p,i){ if(i) c.lineTo(p[0],p[1]); else c.moveTo(p[0],p[1]) }); c.closePath(); c.clip(); c.drawImage(img,0,0,cv.width,cv.height); c.restore(); return true;
+    var nf=wilted&&!('filter' in c);
+    c.save(); c.beginPath(); pts.forEach(function(p,i){ if(i) c.lineTo(p[0],p[1]); else c.moveTo(p[0],p[1]) }); c.closePath(); c.clip();
+    if(wilted&&!nf) c.filter=wilted.f;
+    c.drawImage(img,0,0,cv.width,cv.height); c.restore(); if(nf) wiltPix(cv,wilted); return true;
   }
   /* clipped parts are baked into canvases only when their geometry changes; moving/rotating them afterwards is a cheap compositor transform */
   function bake(rec,s){
     var sig=s.stemClip+'|'+(s.headClip||'')+'|'+s.uwClip; if(rec.sig===sig&&rec.baked) return;
     rec.sig=sig; var im=rec.src, ok=drawPart(rec.stemCv,im,s.stemPts);
     if(rec.headCv) ok=drawPart(rec.headCv,im,s.headPts)&&ok;
+    if(rec.stemW) ok=drawPart(rec.stemW,im,s.stemPts,rec.g?GREEN_F:WILT_F)&&ok;
+    if(rec.headW) ok=drawPart(rec.headW,im,s.headPts,WILT_F)&&ok;
     ok=drawPart(rec.uwCv,im,s.uwPts)&&ok; rec.baked=ok;
     if(rec.stem) rec.stem.style.clipPath=s.stemClip;
     if(rec.headHit) rec.headHit.style.clipPath=s.headClip;
@@ -674,7 +691,8 @@ input[type=range]{margin-top:2px}
       W.style.transform=base; rec.uw.style.transform=base; W.style.opacity=1; rec.uw.style.opacity=1;
       if(rec.headEl){ var dl=s.mir?-s.dH:s.dH; rec.headEl.style.transform='rotate('+dl.toFixed(2)+'deg)'; rec.headEl.style.transformOrigin=s.Nst[0].toFixed(1)+'px '+s.Nst[1].toFixed(1)+'px' }
     };
-    W.style.filter=s.wl.fil; rec.uw.style.filter=s.wl.fil;
+    if(rec.fil!==s.wl.fil){ rec.fil=s.wl.fil; W.style.filter=s.wl.fil; rec.uw.style.filter=s.wl.fil }
+    var wo=(s.wl.ov||0).toFixed(3); if(rec.wo!==wo){ rec.wo=wo; if(rec.stemW) rec.stemW.style.opacity=wo; if(rec.headW) rec.headW.style.opacity=wo }
     rec.sw.style.transformOrigin=s.Wst[0].toFixed(1)+'px '+s.Wst[1].toFixed(1)+'px';
     rec.pos=s.head; bake(rec,s);
     if(instant){ /* enter: slide in along the stem axis from above */
@@ -694,14 +712,15 @@ input[type=range]{margin-top:2px}
     var mkI=function(cls){var im=document.createElement('img'); im.src=url; im.alt=''; im.draggable=false; im.className=cls; im.style.width=wst+'px'; im.style.height=hst+'px'; return im};
     var mkC=function(){var c=document.createElement('canvas'); c.width=wst; c.height=hst; c.style.width=wst+'px'; c.style.height=hst+'px'; return c};
     var stemCv=mkC(), headCv=m.neck?mkC():null, stem=null, headEl=null, headHit=null;
-    sw.appendChild(stemCv);
+    var stemW=null, headW=null;
+    sw.appendChild(stemCv); if(f.life||o.g){ stemW=mkC(); stemW.className='wl'; sw.appendChild(stemW) }
     if(!o.g){ stem=mkI('fi hit'); sw.appendChild(stem) }
-    if(m.neck){ headEl=document.createElement('div'); headEl.className='hg'; headEl.style.width=wst+'px'; headEl.style.height=hst+'px'; headEl.appendChild(headCv); if(!o.g){ headHit=mkI('fi hit'); headEl.appendChild(headHit) } sw.appendChild(headEl) }
+    if(m.neck){ headEl=document.createElement('div'); headEl.className='hg'; headEl.style.width=wst+'px'; headEl.style.height=hst+'px'; headEl.appendChild(headCv); if(f.life){ headW=mkC(); headW.className='wl'; headEl.appendChild(headW) } if(!o.g){ headHit=mkI('fi hit'); headEl.appendChild(headHit) } sw.appendChild(headEl) }
     wr.appendChild(sw);
     var uw=document.createElement('div'); uw.className='fx uwf'; uw.style.width=wst+'px'; uw.style.height=hst+'px';
     var uwCv=mkC(); uw.appendChild(uwCv);
     Luw.appendChild(uw); scene.appendChild(wr);
-    var rec={id:o.id,wr:wr,sw:sw,stem:stem,headEl:headEl,headHit:headHit,stemCv:stemCv,headCv:headCv,uwCv:uwCv,src:src,uw:uw,pos:null,g:o.g};
+    var rec={id:o.id,wr:wr,sw:sw,stem:stem,headEl:headEl,headHit:headHit,stemCv:stemCv,headCv:headCv,stemW:stemW,headW:headW,uwCv:uwCv,src:src,uw:uw,pos:null,g:o.g};
     if(!o.g){
       wr.tabIndex=0; wr.setAttribute('aria-label',f.n);
       [stem,headHit].forEach(function(im){ if(!im)return;
@@ -757,12 +776,25 @@ input[type=range]{margin-top:2px}
     sync(); layout(); dayUi(); renderUses(false);
   }
   function dayUi(){
-    $('#dv').textContent=day+'일째';
+    var dvT=day+'일째', dvE=$('#dv'); if(dvE.textContent!==dvT) dvE.textContent=dvT;
     var r=0; sel.forEach(function(id){r+=day/by[id].life}); r/=sel.length;
-    $('#ds').textContent=r<.55?'싱싱해요':r<.9?'조금씩 시들기 시작해요':r<1.3?'대부분 시들었어요':'수명이 다했어요';
+    var dsT=r<.55?'싱싱해요':r<.9?'조금씩 시들기 시작해요':r<1.3?'대부분 시들었어요':'수명이 다했어요', dsE=$('#ds'); if(dsE.textContent!==dsT) dsE.textContent=dsT;
     var el=$('#day'); el.style.setProperty('--p',((day-1)/14*100)+'%');
   }
-  $('#day').addEventListener('input',function(){day=+this.value; layout(); dayUi()});
+  /* slider: number + thumb react immediately, the flowers update at most once per frame, transitions are off while dragging */
+  (function(){
+    var sl=$('#day'), q=0, shown=-1, down=false, moved=0;
+    function frame(){ q=0; if(shown===day||!G) return; shown=day; inst.forEach(function(o,i){ var rec=els[o.key]; if(!rec||!rec.state) return; var s=solve(o,G,i); rec.state=s; place(rec,s,false) }) }
+    sl.addEventListener('pointerdown',function(){ down=true; moved=0 });
+    var up=function(){ if(!down) return; down=false; scene.classList.remove('dg') };
+    window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); sl.addEventListener('blur',up);
+    sl.addEventListener('input',function(){
+      var v=+this.value; if(v===day) return; day=v; dayUi();
+      if(down&&++moved>1) scene.classList.add('dg');
+      if(!q) q=requestAnimationFrame(frame);
+    });
+    shown=day;
+  })();
 
   /* AI vase (rule based demo) */
   function recVase(){
