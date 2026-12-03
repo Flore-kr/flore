@@ -650,6 +650,17 @@ html.hc,html.hc *{cursor:none!important}
 @media (prefers-reduced-motion:reduce){.rf,.rzone{transition:none!important}}
 @media (max-width:900px){.rpin{top:84px;height:calc(100vh - 96px);min-height:460px}.rcap{min-height:104px}.rscene{height:520vh}}
 
+
+/* map mode switch */
+#map .mswrap{display:flex;justify-content:center;margin-top:clamp(22px,3vw,34px)}
+#map .msw{margin:0;display:inline-flex;align-items:center;gap:clamp(10px,1.6vw,18px);background:#fff;border-radius:999px;padding:10px clamp(16px,2.2vw,28px);box-shadow:0 6px 24px rgba(21,21,21,.08)}
+#map .msw .tab,#map .msw .tab[aria-pressed="true"],#map .msw .tab[aria-pressed="false"]{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 4px;min-height:44px;font-size:clamp(15px,1.5vw,17px);font-weight:600;color:#A5A5A0!important;transition:color .25s}
+#map .msw .tab[aria-pressed="true"]{color:#161616!important;font-weight:800}
+#map .swt{position:relative;width:68px;height:38px;flex:none;border:0;border-radius:999px;background:#CFCCC4;cursor:pointer;padding:0;transition:background .3s}
+#map .swt i{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+#map .swt[aria-checked="true"]{background:#6C4DF6}
+#map .swt[aria-checked="true"] i{transform:translateX(30px)}
+#map .swt:focus-visible,#map .msw .tab:focus-visible{outline:2px solid #6C4DF6;outline-offset:3px}
 /* ===== map v3: stage layout ===== */
 #map .maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 #map .maphead .tabs{margin:0}
@@ -1057,11 +1068,12 @@ footer{background:var(--bg);border-top:0;color:#161616}
 <section class="sec panel" id="map">
   <div class="maphead">
     <div><p class="eb">지역별 현황</p><h2 class="h2">FLORE와 함께 변화하는<br><span class="g">지역별 꽃 폐기</span></h2></div>
-    <div class="tabs" role="group" aria-label="지도 보기 방식">
-      <button class="tab" id="tabW" aria-pressed="true" data-mode="waste">폐기량</button>
-      <button class="tab" id="tabU" aria-pressed="false" data-mode="use">FLORE 활용</button>
-    </div>
   </div>
+  <div class="mswrap"><div class="tabs msw" role="group" aria-label="지도 보기 방식">
+    <button class="tab" id="tabW" aria-pressed="true" data-mode="waste">폐기량</button>
+    <button class="swt" id="mapSw" type="button" role="switch" aria-checked="false" aria-label="FLORE 활용 지도 보기"><i></i></button>
+    <button class="tab" id="tabU" aria-pressed="false" data-mode="use">FLORE 활용</button>
+  </div></div>
   <div class="mstage">
     <div class="mkpis" id="mkpis">
       <div class="mk"><p class="ml" id="k1l"></p><p class="mv" id="k1v"></p><p class="ms" id="k1s"></p></div>
@@ -1391,6 +1403,7 @@ footer{background:var(--bg);border-top:0;color:#161616}
     $('#legU').hidden=$('#noteU').hidden=$('#sideU').hidden=(mode!=='use');
     $('#tabW').setAttribute('aria-pressed',mode==='waste');
     $('#tabU').setAttribute('aria-pressed',mode==='use');
+    $('#mapSw').setAttribute('aria-checked',mode==='use');
   }
   function info(i){
     var r=D[i], u=mode==='use', t=ton(r.gu), k=USE[r.gu];
@@ -1459,6 +1472,7 @@ footer{background:var(--bg);border-top:0;color:#161616}
     p.addEventListener('click',function(e){e.stopPropagation();openCard(i)});
     p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(i)}});
   });
+  $('#mapSw').addEventListener('click',function(){ (mode==='use'?$('#tabW'):$('#tabU')).click() });
   $$('.tab').forEach(function(b){b.addEventListener('click',function(){if(mode===b.dataset.mode)return;mode=b.dataset.mode;hide();closeCard();paint(true);ro.textContent='지도 위에 마우스를 올리거나 구를 눌러 보세요.'})});
   paint();
 
