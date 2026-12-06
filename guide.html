@@ -319,6 +319,44 @@ input[type=range]{margin-top:2px}
 .burger{display:flex}
 }
 @media (min-width:721px){.mpanel{display:none!important}}
+
+/* guest reviews */
+.rvw{margin-top:14px;background:#fff;border-radius:32px;padding:clamp(28px,4.4vw,64px) clamp(20px,3.4vw,56px);scroll-margin-top:96px}
+.rvw-h{text-align:center;margin-bottom:clamp(24px,3.4vw,44px)}
+.rvw-h .eb{justify-content:center;margin-bottom:14px}
+.rvw-h .p{margin:12px auto 0;max-width:460px}
+.rvw-g{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+.rvf{position:sticky;top:104px;background:var(--bg);border-radius:24px;padding:22px;display:grid;gap:14px}
+.rvf label{display:grid;gap:7px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--soft)}
+.rvf input[type=text],.rvf textarea{font:inherit;font-size:15px;font-weight:400;letter-spacing:-.01em;color:var(--ink);background:#fff;border:1.5px solid transparent;border-radius:14px;padding:12px 14px;outline:none;width:100%;transition:border-color .2s}
+.rvf textarea{resize:vertical;min-height:120px;line-height:1.65}
+.rvf input:focus,.rvf textarea:focus{border-color:var(--lime)}
+.rvf .cnt{justify-self:end;font-size:11px;font-weight:500;color:var(--gray);margin-top:-6px}
+.rvp{display:flex;align-items:center;gap:12px}
+.rvf .rvp-b{display:inline-flex;flex-direction:row;align-items:center;gap:8px;padding:11px 16px;background:#fff;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;border:0;transition:background .2s}
+.rvp-b:hover{background:var(--limeL)}
+.rvp-b svg{width:16px;height:16px}
+.rvp-t{position:relative;width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;display:none}
+.rvp-t img{width:100%;height:100%;object-fit:cover}
+.rvp-t button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(22,22,22,.7);color:#fff;font-size:12px;line-height:1;cursor:pointer;padding:0}
+.rvf.has .rvp-t{display:block}
+.rvs{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;font-size:14px;font-weight:800;letter-spacing:.02em;cursor:pointer;transition:background .2s,opacity .2s}
+.rvs:hover{background:var(--violet)}.rvs:disabled{opacity:.4;cursor:default}
+.rvm{margin:0;min-height:1.2em;font-size:12.5px;font-weight:500;color:var(--soft)}
+.rvm.err{color:#C0392B}
+.rvl{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rvc{background:var(--bg);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:rvIn .5s ease both}
+@keyframes rvIn{from{opacity:0;transform:translateY(10px)}}
+.rvc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rvc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rvc p{margin:0;font-size:14px;line-height:1.7;color:var(--ink);word-break:keep-all;white-space:pre-wrap}
+.rvc small{margin-top:auto;font-size:12px;font-weight:600;color:var(--gray)}
+.rvc small b{color:var(--soft);font-weight:700;margin-right:6px}
+.rve{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--gray);font-size:14px;background:var(--bg);border-radius:22px}
+.rvmore{display:block;margin:18px auto 0;border:0;background:var(--bg);border-radius:999px;padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer}
+.rvmore[hidden]{display:none}.rvmore:hover{background:var(--limeL)}
+@media (max-width:900px){.rvw-g{grid-template-columns:1fr}.rvf{position:static}.rvl{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media (prefers-reduced-motion:reduce){.rvc{animation:none}}
 </style>
 </head>
 <body>
@@ -395,6 +433,24 @@ input[type=range]{margin-top:2px}
   <div class="ucards" id="ucards"></div>
 </section>
 <p class="note">평균 수명, 꽃말, 활용 추천은 참고용이에요. 출처와 산정 기준은 확정되는 대로 이 영역 하단에 표기할게요.</p>
+<section class="rvw" id="rvw" aria-labelledby="rvwT">
+  <div class="rvw-h"><p class="eb">GUEST NOTES</p><h2 class="h2" id="rvwT">하객 후기</h2><p class="p">꽃을 받아 가신 마음을 남겨주세요. 사진도 함께 올릴 수 있어요.</p></div>
+  <div class="rvw-g">
+    <form class="rvf" id="rvf" autocomplete="off">
+      <label>이름<input type="text" id="rvN" maxlength="12" placeholder="예) 하객 김서연" required></label>
+      <label>후기<textarea id="rvT" maxlength="200" placeholder="꽃다발을 받은 순간, 어떠셨나요?" required></textarea></label>
+      <span class="cnt"><span id="rvC">0</span>/200</span>
+      <div class="rvp">
+        <label class="rvp-b" for="rvP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>사진 첨부</label>
+        <input type="file" id="rvP" accept="image/*" hidden>
+        <span class="rvp-t"><img id="rvI" alt="첨부한 사진 미리보기"><button type="button" id="rvX" aria-label="사진 삭제">×</button></span>
+      </div>
+      <button class="rvs" type="submit" id="rvS">후기 남기기</button>
+      <p class="rvm" id="rvM" role="status"></p>
+    </form>
+    <div><div class="rvl" id="rvL"></div><button class="rvmore" id="rvMore" type="button" hidden>후기 더보기</button></div>
+  </div>
+</section>
 </div>
 </main>
 
@@ -435,7 +491,7 @@ input[type=range]{margin-top:2px}
 </script>
 <script>
 (function(){
-  var SIZES={"delphinium":[177,520],"rose":[165,520],"calla":[149,520],"lily":[338,520],"anthurium":[282,520],"stock":[212,520],"lisianthus":[223,520],"gerbera":[234,520],"cosmos":[294,520],"panicum":[341,520],"bupleurum":[276,520],"ruscus":[236,520],"eucalyptus":[286,520],"v1":[587,900],"v2":[657,900],"v3":[453,900],"v4":[627,900],"v5":[685,900],"v6":[598,900],"v7":[404,900],"v8":[630,900],"ty_script":[403,116],"ty_photo":[665,488],"fl-delphinium":[186,987],"fl-stock":[197,871],"fl-rose":[363,2059],"fl-calla":[234,1471],"fl-lily":[377,1043],"fl-anthurium":[257,852],"fl-lisianthus":[261,1093],"fl-gerbera":[198,790],"fl-cosmos":[272,866],"fl-panicum":[395,1083],"fl-bupleurum":[250,846],"fl-ruscus":[154,609],"fl-eucalyptus":[254,830],"v1-b":[294,450],"v1-f":[294,450],"v1-g":[294,450],"v1-m":[147,225],"v2-b":[328,450],"v2-f":[328,450],"v2-g":[328,450],"v2-m":[164,225],"v3-b":[226,450],"v3-f":[226,450],"v3-g":[226,450],"v3-m":[113,225],"v4-b":[314,450],"v4-f":[314,450],"v4-g":[314,450],"v4-m":[157,225],"v5-b":[342,450],"v5-f":[342,450],"v5-g":[342,450],"v5-m":[171,225],"v6-b":[299,450],"v6-f":[299,450],"v6-g":[299,450],"v6-m":[150,225],"v7-b":[202,450],"v7-f":[202,450],"v7-g":[202,450],"v7-m":[101,225],"v8-b":[315,450],"v8-f":[315,450],"v8-g":[315,450],"v8-m":[158,225]};
+  var SIZES={"delphinium":[177,520],"rose":[165,520],"calla":[149,520],"lily":[338,520],"anthurium":[282,520],"stock":[212,520],"lisianthus":[223,520],"gerbera":[234,520],"cosmos":[294,520],"panicum":[341,520],"bupleurum":[276,520],"ruscus":[236,520],"eucalyptus":[286,520],"v1":[587,900],"v2":[657,900],"v3":[453,900],"v4":[627,900],"v5":[685,900],"v6":[598,900],"v7":[404,900],"v8":[630,900],"ty_script":[403,116],"ty_photo":[665,488],"rv1":[675,900],"rv2":[675,900],"rv3":[675,900],"rv4":[675,900],"fl-delphinium":[186,987],"fl-stock":[197,871],"fl-rose":[363,2059],"fl-calla":[234,1471],"fl-lily":[377,1043],"fl-anthurium":[257,852],"fl-lisianthus":[261,1093],"fl-gerbera":[198,790],"fl-cosmos":[272,866],"fl-panicum":[395,1083],"fl-bupleurum":[250,846],"fl-ruscus":[154,609],"fl-eucalyptus":[254,830],"v1-b":[294,450],"v1-f":[294,450],"v1-g":[294,450],"v1-m":[147,225],"v2-b":[328,450],"v2-f":[328,450],"v2-g":[328,450],"v2-m":[164,225],"v3-b":[226,450],"v3-f":[226,450],"v3-g":[226,450],"v3-m":[113,225],"v4-b":[314,450],"v4-f":[314,450],"v4-g":[314,450],"v4-m":[157,225],"v5-b":[342,450],"v5-f":[342,450],"v5-g":[342,450],"v5-m":[171,225],"v6-b":[299,450],"v6-f":[299,450],"v6-g":[299,450],"v6-m":[150,225],"v7-b":[202,450],"v7-f":[202,450],"v7-g":[202,450],"v7-m":[101,225],"v8-b":[315,450],"v8-f":[315,450],"v8-g":[315,450],"v8-m":[158,225]};
   /* 평균 수명·꽃말·팁은 참고용 값이에요 (장미 8일, 카네이션 12일은 시안 기준). */
   var FL=[
    {id:'delphinium',role:'spike',k:.62,w:'행복',hue:215,pale:0,n:'델피니움',life:8,mean:'행복을 안겨줘요',tip:'줄기가 약하니 물을 충분히 채워 주세요.',dry:3,scent:0,press:2,tone:'cool',img:'assets/guide/delphinium.webp?v=7bff309e'},
@@ -957,5 +1013,49 @@ input[type=range]{margin-top:2px}
  Promise.race([Promise.all([document.fonts.load('400 16px "Pretendard Variable"',t),document.fonts.load('700 16px "Pretendard Variable"',t),document.fonts.load('700 16px "Noto Sans KR"',t)]).catch(function(){}),new Promise(function(r){setTimeout(r,1300)})]).then(done);
 })();
 </script>
+<script>(function(){
+  var API='', KEY='flore_reviews_v1', PAGE=6, shown=PAGE, list=[], photo='';
+  var T0=new Date(2026,11,7,12).getTime();
+  var SEED=[
+    {name:'이가경',text:'의미있는 선물이네용 ~',photo:'assets/guide/rv1.webp?v=512d0b3c',ts:T0},
+    {name:'박진영',text:'꽃을 받은 지 5일 정도 됐는데 아직도 예쁘게 피어 있어요! 아침마다 꽃을 보는 소소한 즐거움이 생겼네요~\uD83D\uDE19',photo:'assets/guide/rv2.webp?v=36ecdab8',ts:T0},
+    {name:'황서진',text:'집에 오자마자 화병에 꽃아뒀어요ㅎㅎ',photo:'assets/guide/rv3.webp?v=256dc99f',ts:T0},
+    {name:'윤',text:'꽃 이름도 잘 몰랐는데 QR로 꽃말이랑 관리법까지 확인할 수 있어서 좋았어요. 알려주신 방법대로 오래오래 키워보려고요!',photo:'',ts:T0}
+  ];
+  function all(){var k=SEED.map(function(r){return r.name+'|'+r.text});return list.filter(function(r){return k.indexOf(r.name+'|'+r.text)<0}).concat(SEED)}
+  var $=function(id){return document.getElementById(id)}, L=$('rvL'), M=$('rvM'), F=$('rvf');
+  function msg(s,e){M.textContent=s||'';M.className='rvm'+(e?' err':'')}
+  function load(){ try{list=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){list=[]} if(API){ fetch(API).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)){list=d;render()}}).catch(function(){}) } }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(list));return true}catch(e){return false} }
+  function ds(ts){var d=new Date(ts);return d.getFullYear()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)}
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+  function render(){
+    L.textContent='';var A=all();
+    if(!A.length){L.appendChild(el('div','rve','아직 후기가 없어요. 첫 후기를 남겨주세요.'));$('rvMore').hidden=true;return}
+    A.slice(0,shown).forEach(function(r){
+      var c=el('article','rvc');
+      if(r.photo){var im=el('img');im.src=r.photo;im.alt=r.name+'님이 올린 사진';im.loading='lazy';c.appendChild(im)}
+      var b=el('div','rvc-b'),p=el('p','',r.text),s=el('small'),n=el('b','',r.name);
+      s.appendChild(n);s.appendChild(document.createTextNode(ds(r.ts)));b.appendChild(p);b.appendChild(s);c.appendChild(b);L.appendChild(c)});
+    $('rvMore').hidden=A.length<=shown;
+  }
+  function shrink(file,cb){
+    var rd=new FileReader(); rd.onload=function(){var im=new Image(); im.onload=function(){
+      var m=1000,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h)),cv=document.createElement('canvas'); cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); cb(cv.toDataURL('image/jpeg',.8))}; im.onerror=function(){cb('')}; im.src=rd.result}; rd.onerror=function(){cb('')}; rd.readAsDataURL(file)}
+  $('rvP').addEventListener('change',function(){var f=this.files&&this.files[0]; if(!f)return;
+    if(f.size>12*1024*1024){msg('사진은 12MB 이하만 올릴 수 있어요.',1);this.value='';return}
+    shrink(f,function(d){ if(!d){msg('사진을 불러오지 못했어요. 다른 사진을 선택해 주세요.',1);return} photo=d;$('rvI').src=d;F.classList.add('has');msg('')})});
+  $('rvX').addEventListener('click',function(){photo='';$('rvP').value='';$('rvI').removeAttribute('src');F.classList.remove('has')});
+  $('rvT').addEventListener('input',function(){$('rvC').textContent=this.value.length});
+  F.addEventListener('submit',function(e){e.preventDefault();
+    var n=$('rvN').value.trim().slice(0,12),t=$('rvT').value.trim().slice(0,200); if(!n||!t){msg('이름과 후기를 입력해 주세요.',1);return}
+    var r={name:n,text:t,photo:photo,ts:Date.now()}; list.unshift(r); var ok=save();
+    if(!ok&&photo){r.photo='';ok=save();msg(ok?'저장 공간이 부족해 사진 없이 등록했어요.':'후기를 저장하지 못했어요.',!ok)} else if(!ok){msg('후기를 저장하지 못했어요.',1)} else msg('후기가 등록됐어요. 감사합니다!');
+    if(API){fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}).catch(function(){})}
+    F.reset();photo='';$('rvI').removeAttribute('src');F.classList.remove('has');$('rvC').textContent='0';shown=Math.max(shown,PAGE);render()});
+  $('rvMore').addEventListener('click',function(){shown+=PAGE;render()});
+  load();render();
+})()</script>
 </body>
 </html>
