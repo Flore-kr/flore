@@ -212,15 +212,15 @@ footer{padding:clamp(48px,6vw,80px) 0 40px}
 .gm.read .gfl{animation:gFade 1s ease .3s both}
 @keyframes gUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gFade{from{opacity:0}to{opacity:1}}
-.pc{--w:min(88vw,460px,calc((100svh - 56px)*.7114));width:var(--w);aspect-ratio:952/1338;position:relative;background:var(--grain),#fff;container-type:inline-size;text-align:center;color:#141414;box-shadow:0 24px 70px rgba(10,5,40,.35);transform:translateY(22px) scale(.97);opacity:0;transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.8,.2,1) .1s}
+.pc{--w:min(88vw,460px,calc((100svh - 56px)*.7933));width:var(--w);aspect-ratio:952/1200;position:relative;background:var(--grain),#fff;container-type:inline-size;text-align:center;color:#141414;box-shadow:0 24px 70px rgba(10,5,40,.35);transform:translateY(22px) scale(.97);opacity:0;transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.8,.2,1) .1s}
 .gm.on .pc{opacity:1;transform:none}
 .pc>*{position:absolute;display:block}
-.pc-sc{left:29.5%;width:42.3%;top:11.7%;aspect-ratio:3.474;background:url(assets/guide/ty_script.webp?v=5a6b0952) center/100% 100% no-repeat}
-.pc-n{left:0;right:0;top:21.6%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(15px,5.3cqw);font-weight:500;letter-spacing:.5em;text-indent:.5em;line-height:1.55}
+.pc-sc{left:29.5%;width:42.3%;top:8%;aspect-ratio:3.474;background:url(assets/guide/ty_script.webp?v=5a6b0952) center/100% 100% no-repeat}
+.pc-n{left:0;right:0;top:19.1%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(15px,5.3cqw);font-weight:500;letter-spacing:.5em;text-indent:.5em;line-height:1.55}
 .pc-n span{display:block}
-.pc-d{left:0;right:0;top:33.4%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(11px,3.3cqw);letter-spacing:.02em}
-.pc-ph{left:15%;width:69.8%;top:40%;aspect-ratio:665/488;background:url(assets/guide/ty_photo.webp?v=7bc02fd1) center/cover no-repeat}
-.pc-m{left:0;right:0;top:81%;font-size:max(11px,2.55cqw);line-height:1.8;letter-spacing:-.02em;word-break:keep-all}
+.pc-d{left:0;right:0;top:32.2%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(11px,3.3cqw);letter-spacing:.02em}
+.pc-ph{left:15%;width:69.8%;top:39.6%;aspect-ratio:665/488;background:url(assets/guide/ty_photo.webp?v=7bc02fd1) center/cover no-repeat}
+.pc-m{left:0;right:0;top:85.3%;font-size:max(11px,2.55cqw);line-height:1.8;letter-spacing:-.02em;word-break:keep-all}
 .gm>.gx{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:42px;height:42px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:none;opacity:0;visibility:hidden;transition:opacity .4s .3s,visibility 0s .7s}
 .gm.read>.gx{opacity:1;visibility:visible;transition:opacity .4s .3s}
 .gm>.gx:hover{background:var(--ink);color:#fff}
@@ -1017,7 +1017,7 @@ input[type=range]{margin-top:2px}
   var API='', KEY='flore_reviews_v1', PAGE=6, shown=PAGE, list=[], photo='';
   var T0=new Date(2026,11,7,12).getTime();
   var SEED=[
-    {name:'이가경',text:'의미있는 선물이네용 ~',photo:'assets/guide/rv1.webp?v=512d0b3c',ts:T0},
+    {name:'이가경',text:'의미있는 선물이네용 ~',photo:'assets/guide/rv1.webp?v=512d0b3c',pos:'50% 18%',ts:T0},
     {name:'박진영',text:'꽃을 받은 지 5일 정도 됐는데 아직도 예쁘게 피어 있어요! 아침마다 꽃을 보는 소소한 즐거움이 생겼네요~\uD83D\uDE19',photo:'assets/guide/rv2.webp?v=36ecdab8',ts:T0},
     {name:'황서진',text:'집에 오자마자 화병에 꽃아뒀어요ㅎㅎ',photo:'assets/guide/rv3.webp?v=256dc99f',ts:T0},
     {name:'윤',text:'꽃 이름도 잘 몰랐는데 QR로 꽃말이랑 관리법까지 확인할 수 있어서 좋았어요. 알려주신 방법대로 오래오래 키워보려고요!',photo:'',ts:T0}
@@ -1034,7 +1034,7 @@ input[type=range]{margin-top:2px}
     if(!A.length){L.appendChild(el('div','rve','아직 후기가 없어요. 첫 후기를 남겨주세요.'));$('rvMore').hidden=true;return}
     A.slice(0,shown).forEach(function(r){
       var c=el('article','rvc');
-      if(r.photo){var im=el('img');im.src=r.photo;im.alt=r.name+'님이 올린 사진';im.loading='lazy';c.appendChild(im)}
+      if(r.photo){var im=el('img');im.src=r.photo;im.alt=r.name+'님이 올린 사진';if(r.pos)im.style.objectPosition=r.pos;im.loading='lazy';c.appendChild(im)}
       var b=el('div','rvc-b'),p=el('p','',r.text),s=el('small'),n=el('b','',r.name);
       s.appendChild(n);s.appendChild(document.createTextNode(ds(r.ts)));b.appendChild(p);b.appendChild(s);c.appendChild(b);L.appendChild(c)});
     $('rvMore').hidden=A.length<=shown;
