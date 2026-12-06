@@ -6,7 +6,7 @@
 <title>FLORE 플라워 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>document.documentElement.classList.add('fgate')</script>
@@ -212,44 +212,19 @@ footer{padding:clamp(48px,6vw,80px) 0 40px}
 .gm.read .gfl{animation:gFade 1s ease .3s both}
 @keyframes gUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gFade{from{opacity:0}to{opacity:1}}
-.ev{--w:min(92vw,560px,calc((100svh - 64px)*.76));position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:1.447;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1400px;transition:transform .9s cubic-bezier(.5,0,.3,1)}
-.ev:focus{outline:none}
-.gm .ev{animation:evIn .8s cubic-bezier(.2,.8,.3,1) .1s both}
-@keyframes evIn{from{opacity:0;transform:translate(-50%,-38%) rotate(-2deg)}to{opacity:1;transform:translate(-50%,-50%)}}
-.gm.open .ev{animation:none;transform:translate(-50%,-9%)}
-.gm.read .ev{pointer-events:none;cursor:default}
-.ev>*{position:absolute;display:block}
-.ev-b,.ev-f{left:0;top:0;width:100%;height:100%;background:center/100% 100% no-repeat;filter:drop-shadow(0 18px 24px rgba(10,5,40,.42))}
-.ev-b{background-image:url(assets/guide/env_back.webp?v=1bafcf6f);z-index:0}
-.ev-f{background-image:url(assets/guide/env_front.webp?v=e04a36af);z-index:3;filter:drop-shadow(0 -2px 3px rgba(40,20,110,.22))}
-.ev-p{left:3%;width:94%;top:4%;aspect-ratio:1.5;background:var(--grain),#fff;box-shadow:0 0 6px rgba(20,10,50,.25);z-index:2;container-type:inline-size;text-align:center;color:#111;transition:transform .9s cubic-bezier(.3,.8,.3,1) .5s}
-.gm.open .ev-p{transform:translateY(-56%)}
-.gm.read .ev-p{z-index:4;box-shadow:0 1px 3px rgba(20,10,50,.14),0 8px 20px rgba(20,10,50,.18)}
-.ev-p>*{position:absolute;display:block}
-.ev-sc{left:14.9%;width:71.6%;top:14.5%;aspect-ratio:3.566;background:url(assets/guide/env_script.webp?v=9fe1a40d) center/100% 100% no-repeat}
-.ev-l{left:0;right:0;top:52%;font-size:max(11px,2.4cqw);line-height:1.75;letter-spacing:-.02em;word-break:keep-all}
-.ev-n{left:0;right:0;top:72%;font-size:max(11.5px,2.55cqw);letter-spacing:-.02em}
-.ev-n b{font-weight:800;margin-right:.45em}.ev-n i{font-style:normal;margin:0 .6em}
-.ev-dt{left:0;right:0;top:83.5%;font-size:max(10px,2.15cqw);color:#A9A9A5;letter-spacing:.03em}
-.ev-tw{left:0;bottom:100%;width:100%;height:85.1%;z-index:1;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(180deg);transition:transform .85s cubic-bezier(.45,0,.2,1),z-index 0s .4s}
-.ev-tw{z-index:4}
-.ev-t1,.ev-t2{position:absolute;left:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.ev-t1{top:0;height:100%;background:url(assets/guide/env_flap.webp?v=c73fde49) center/100% 100% no-repeat}
-.ev-t2{bottom:0;height:90.7%;background:url(assets/guide/env_flapc.webp?v=4925ba65) center/100% 100% no-repeat;transform:rotateX(180deg);filter:brightness(1.05) drop-shadow(0 -4px 5px rgba(30,15,90,.3))}
-.gm.open .ev-tw{transform:rotateX(0);z-index:1;filter:none}
-.ev-st{left:55%;width:44%;top:-80%;aspect-ratio:445/346;background:url(assets/guide/env_stamp.webp?v=2d903f05) center/100% 100% no-repeat;z-index:6;opacity:0;transform:scale(1.35) rotate(-8deg);filter:drop-shadow(0 2px 5px rgba(20,10,50,.13));pointer-events:none}
-.gm.read .ev-st{animation:stampIn 1.3s cubic-bezier(.22,.7,.2,1) .35s both}
-@keyframes stampIn{from{opacity:0;transform:translateY(-16px) scale(1.07) rotate(-3deg);filter:drop-shadow(0 0 0 rgba(20,10,50,0))}60%{opacity:1}to{opacity:1;transform:none;filter:drop-shadow(0 2px 5px rgba(20,10,50,.13))}}
-.ev-s{left:50%;top:57%;width:clamp(40px,11vw,50px);aspect-ratio:1;border-radius:50%;background:var(--grain),#6C4DF6;color:#FAF6EC;display:grid!important;place-items:center;transform:translate(-50%,-50%);z-index:5;box-shadow:0 1px 2px rgba(20,10,60,.5),0 4px 8px rgba(20,10,60,.3);transition:opacity .25s}
-.ev-s svg{width:54%;height:54%}
+.pc{--w:min(88vw,460px,calc((100svh - 56px)*.7114));width:var(--w);aspect-ratio:952/1338;position:relative;background:var(--grain),#fff;container-type:inline-size;text-align:center;color:#141414;box-shadow:0 24px 70px rgba(10,5,40,.35);transform:translateY(22px) scale(.97);opacity:0;transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.8,.2,1) .1s}
+.gm.on .pc{opacity:1;transform:none}
+.pc>*{position:absolute;display:block}
+.pc-sc{left:29.5%;width:42.3%;top:11.7%;aspect-ratio:3.474;background:url(assets/guide/ty_script.webp?v=5a6b0952) center/100% 100% no-repeat}
+.pc-n{left:0;right:0;top:21.6%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(15px,5.3cqw);font-weight:500;letter-spacing:.5em;text-indent:.5em;line-height:1.55}
+.pc-n span{display:block}
+.pc-d{left:0;right:0;top:33.4%;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:max(11px,3.3cqw);letter-spacing:.02em}
+.pc-ph{left:15%;width:69.8%;top:40%;aspect-ratio:665/488;background:url(assets/guide/ty_photo.webp?v=7bc02fd1) center/cover no-repeat}
+.pc-m{left:0;right:0;top:81%;font-size:max(11px,2.55cqw);line-height:1.8;letter-spacing:-.02em;word-break:keep-all}
 .gm>.gx{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:42px;height:42px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:none;opacity:0;visibility:hidden;transition:opacity .4s .3s,visibility 0s .7s}
 .gm.read>.gx{opacity:1;visibility:visible;transition:opacity .4s .3s}
 .gm>.gx:hover{background:var(--ink);color:#fff}
-.gm.open .ev-s{opacity:0}
-.ev-h{left:0;right:0;top:calc(100% + 26px);text-align:center;color:rgba(255,255,255,.9);font-size:13px;font-weight:500;letter-spacing:.14em;animation:hintB 2.4s ease-in-out infinite}
-.gm.open .ev-h{opacity:0;animation:none;transition:opacity .2s}
-@keyframes hintB{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.gm .ev,.ev-h,.gm.read .ev-st{animation:none}.gm.read .ev-st{opacity:1;transform:none}.gc,.ev,.ev-tw,.ev-p,.gm>.gx{transition:none}.gm.read .gc .st,.gm.read .gfl{animation:none}}
+@media (prefers-reduced-motion:reduce){.pc,.gm>.gx{transition:none}}
 
 /* cursor follower */
 .cur{position:fixed;z-index:9999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;opacity:0;transition:opacity .25s}
@@ -432,15 +407,13 @@ input[type=range]{margin-top:2px}
 
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="감사 카드" hidden>
   <button class="gx" type="button" id="gmX" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <button class="ev" type="button" id="gmEv" aria-label="초대장 열기">
-    <span class="ev-b"></span>
-    <span class="ev-p"><span class="ev-sc" role="img" aria-label="Thank You"></span><span class="ev-l">저희의 소중한 시작을 함께해 주신 당신께,<br>따뜻한 마음을 담아 감사의 꽃을 전합니다.</span><span class="ev-n"><b>신랑</b><span id="gmG">정우진</span><i>&amp;</i><b>신부</b><span id="gmB">윤하은</span> 드림</span><span class="ev-dt" id="gmD">2026.12.14</span></span>
-    <span class="ev-f"></span>
-    <span class="ev-tw"><span class="ev-t1"></span><span class="ev-t2"></span></span>
-    <span class="ev-st" aria-hidden="true"></span>
-    <span class="ev-s"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><circle cx="20" cy="11" r="9"/><circle cx="29" cy="20" r="9"/><circle cx="20" cy="29" r="9"/><circle cx="11" cy="20" r="9"/></svg></span>
-    <span class="ev-h">TAP TO OPEN</span>
-  </button>
+  <div class="pc">
+    <span class="pc-sc" role="img" aria-label="Thank You"></span>
+    <span class="pc-n"><span id="gmG">정우진</span><span id="gmB">윤하은</span></span>
+    <span class="pc-d" id="gmD">2026.12.14</span>
+    <span class="pc-ph" role="img" aria-label="신랑 신부 사진"></span>
+    <span class="pc-m">저희의 소중한 시작을 함께해 주셔서 감사합니다<br>그 감사의 마음을 한 다발의 꽃에 담아 전합니다</span>
+  </div>
 </div>
 <script>
 (function(){
@@ -451,11 +424,9 @@ input[type=range]{margin-top:2px}
   if(q.bride)document.getElementById('gmB').textContent=q.bride.slice(0,20);
   var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q.date||''); if(m)document.getElementById('gmD').textContent=m[1]+'.'+('0'+m[2]).slice(-2)+'.'+('0'+m[3]).slice(-2);
   var prev=null;
-  var ev=document.getElementById('gmEv'), rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches, t1=0, t2=0;
-  function reveal(){ if(gm.classList.contains('open'))return; clearTimeout(t1); gm.classList.add('open'); t2=setTimeout(function(){ gm.classList.add('read'); try{document.getElementById('gmX').focus({preventScroll:true})}catch(e){} },rm?0:1500) }
-  function open(){gm.hidden=false; prev=document.activeElement; document.documentElement.style.overflow='hidden'; requestAnimationFrame(function(){requestAnimationFrame(function(){gm.classList.add('on'); if(rm){gm.classList.add('open','read');document.getElementById('gmX').focus({preventScroll:true})}else{t1=setTimeout(reveal,3200)}})})}
-  function close(){clearTimeout(t1);clearTimeout(t2);gm.classList.remove('on'); document.documentElement.style.overflow=''; setTimeout(function(){gm.hidden=true; gm.classList.remove('open','read'); try{prev&&prev.focus&&prev.focus({preventScroll:true})}catch(e){}},400)}
-  ev.addEventListener('click',reveal);
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches, t1=0, t2=0;
+  function open(){gm.hidden=false; prev=document.activeElement; document.documentElement.style.overflow='hidden'; requestAnimationFrame(function(){requestAnimationFrame(function(){gm.classList.add('on','read'); try{document.getElementById('gmX').focus({preventScroll:true})}catch(e){}})})}
+  function close(){clearTimeout(t1);clearTimeout(t2);gm.classList.remove('on'); document.documentElement.style.overflow=''; setTimeout(function(){gm.hidden=true; gm.classList.remove('read'); try{prev&&prev.focus&&prev.focus({preventScroll:true})}catch(e){}},400)}
   document.getElementById('gmX').addEventListener('click',close);
   gm.addEventListener('click',function(e){if(e.target===gm)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gm.hidden)close()});
@@ -464,7 +435,7 @@ input[type=range]{margin-top:2px}
 </script>
 <script>
 (function(){
-  var SIZES={"delphinium":[177,520],"rose":[165,520],"calla":[149,520],"lily":[338,520],"anthurium":[282,520],"stock":[212,520],"lisianthus":[223,520],"gerbera":[234,520],"cosmos":[294,520],"panicum":[341,520],"bupleurum":[276,520],"ruscus":[236,520],"eucalyptus":[286,520],"v1":[587,900],"v2":[657,900],"v3":[453,900],"v4":[627,900],"v5":[685,900],"v6":[598,900],"v7":[404,900],"v8":[630,900],"env_back":[640,442],"env_front":[640,442],"env_flap":[640,376],"env_script":[592,166],"env_stamp":[445,346],"env_flapc":[640,341],"fl-delphinium":[186,987],"fl-stock":[197,871],"fl-rose":[363,2059],"fl-calla":[234,1471],"fl-lily":[377,1043],"fl-anthurium":[257,852],"fl-lisianthus":[261,1093],"fl-gerbera":[198,790],"fl-cosmos":[272,866],"fl-panicum":[395,1083],"fl-bupleurum":[250,846],"fl-ruscus":[154,609],"fl-eucalyptus":[254,830],"v1-b":[294,450],"v1-f":[294,450],"v1-g":[294,450],"v1-m":[147,225],"v2-b":[328,450],"v2-f":[328,450],"v2-g":[328,450],"v2-m":[164,225],"v3-b":[226,450],"v3-f":[226,450],"v3-g":[226,450],"v3-m":[113,225],"v4-b":[314,450],"v4-f":[314,450],"v4-g":[314,450],"v4-m":[157,225],"v5-b":[342,450],"v5-f":[342,450],"v5-g":[342,450],"v5-m":[171,225],"v6-b":[299,450],"v6-f":[299,450],"v6-g":[299,450],"v6-m":[150,225],"v7-b":[202,450],"v7-f":[202,450],"v7-g":[202,450],"v7-m":[101,225],"v8-b":[315,450],"v8-f":[315,450],"v8-g":[315,450],"v8-m":[158,225]};
+  var SIZES={"delphinium":[177,520],"rose":[165,520],"calla":[149,520],"lily":[338,520],"anthurium":[282,520],"stock":[212,520],"lisianthus":[223,520],"gerbera":[234,520],"cosmos":[294,520],"panicum":[341,520],"bupleurum":[276,520],"ruscus":[236,520],"eucalyptus":[286,520],"v1":[587,900],"v2":[657,900],"v3":[453,900],"v4":[627,900],"v5":[685,900],"v6":[598,900],"v7":[404,900],"v8":[630,900],"ty_script":[403,116],"ty_photo":[665,488],"fl-delphinium":[186,987],"fl-stock":[197,871],"fl-rose":[363,2059],"fl-calla":[234,1471],"fl-lily":[377,1043],"fl-anthurium":[257,852],"fl-lisianthus":[261,1093],"fl-gerbera":[198,790],"fl-cosmos":[272,866],"fl-panicum":[395,1083],"fl-bupleurum":[250,846],"fl-ruscus":[154,609],"fl-eucalyptus":[254,830],"v1-b":[294,450],"v1-f":[294,450],"v1-g":[294,450],"v1-m":[147,225],"v2-b":[328,450],"v2-f":[328,450],"v2-g":[328,450],"v2-m":[164,225],"v3-b":[226,450],"v3-f":[226,450],"v3-g":[226,450],"v3-m":[113,225],"v4-b":[314,450],"v4-f":[314,450],"v4-g":[314,450],"v4-m":[157,225],"v5-b":[342,450],"v5-f":[342,450],"v5-g":[342,450],"v5-m":[171,225],"v6-b":[299,450],"v6-f":[299,450],"v6-g":[299,450],"v6-m":[150,225],"v7-b":[202,450],"v7-f":[202,450],"v7-g":[202,450],"v7-m":[101,225],"v8-b":[315,450],"v8-f":[315,450],"v8-g":[315,450],"v8-m":[158,225]};
   /* 평균 수명·꽃말·팁은 참고용 값이에요 (장미 8일, 카네이션 12일은 시안 기준). */
   var FL=[
    {id:'delphinium',role:'spike',k:.62,w:'행복',hue:215,pale:0,n:'델피니움',life:8,mean:'행복을 안겨줘요',tip:'줄기가 약하니 물을 충분히 채워 주세요.',dry:3,scent:0,press:2,tone:'cool',img:'assets/guide/delphinium.webp?v=7bff309e'},
